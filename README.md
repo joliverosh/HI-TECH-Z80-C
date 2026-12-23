@@ -11,6 +11,8 @@ ZXCC[^3].
 Each release is a consolidated milestone with various updates and
 patches applied.  You should read this README.md file for details.
 
+**This branch is 3.09-22U, an unofficial union. See [UNION.md](UNION.md).**
+
 The latest release is V3.09-22 (see Modification History below).
 
 If you only wish to download the latest binary distribution, download
