@@ -20,7 +20,6 @@ libr
 <fwrite.obj	\
 <getw.obj	\
 <putw.obj	\
-<close.obj	\
 <putchar.obj	\
 <perror.obj	\
 <fputc.obj	\

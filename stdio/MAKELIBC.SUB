@@ -1,10 +1,10 @@
 era makelibc.log
 put console output to file makelibc.log [system]
-; Use librarian to place all modules in LIBC21.LIB
+; Use librarian to place all modules in LIBC22.LIB
 ; NB: the ordering is important for resolving dependencies at link time
-era LIBC21.lib
+era LIBC22.lib
 libr
-<r LIBC21.lib	\
+<r LIBC22.lib	\
 <libcver.obj	\
 <start1.obj	\
 <getargs.obj	\
@@ -176,6 +176,6 @@ libr
 <tolower.obj	\
 <toupper.obj	\
 <xtoi.obj
-; Library LIBC21.LIB created
-libr s LIBC21.lib
+; Library LIBC22.LIB created
+libr s LIBC22.lib
 put console to console

@@ -11,7 +11,7 @@ ZXCC[^3].
 Each release is a consolidated milestone with various updates and
 patches applied.  You should read this README.md file for details.
 
-The latest release is V3.09-21a (see Modification History below).
+The latest release is V3.09-22 (see Modification History below).
 
 If you only wish to download the latest binary distribution, download
 it from
@@ -441,18 +441,17 @@ which are applicable to generic CP/M as well as MSX.
 
 ```
 STRING.H
-    The header lists the string functions in LIBC.LIB.  strcoll(),
-    strcspn(), strpbrk(), and strspn() are in the library.
-    See LIBRARY-REPAIRS.md, repair 20.
+    The header file has been changed to reflect the available
+    functions in LIBC.LIB.  There are still missing routines -
+    namely strcoll() strcspn() strpbrk() and strspn() and these
+    have been commented out for now.
 
 strchr() and strrchr()
         char *strchr(char *s, int c)
         char *strrchr(char *s, int c)
-    No match returns NULL.  A search for 0 finds the terminating NUL.
-    index() and rindex() are separate functions.  They do not use these
-    tests.  The March 2020 wording said a failed search returned the
-    ending NUL and that the two pairs were identical.  That wording was
-    wrong.
+    These functions - as well as index() and rindex() (which are identical)
+    previously returned a NULL for no match.  The functions now return
+    a pointer to the character string's ending NUL character.
 
 stricmp() and strnicmp()
         char stricmp(char *s1, char *s2)
@@ -466,7 +465,7 @@ strstr(), strnstr(), stristr() and strnistr()
         char *strcasestr(char *t, char *s)
         char *strncasestr(char *t, char *s, unsigned int n)
     These extra functions locate the first occurrence of string s in
-    string t.  The functions strnstr() and strncasestr() read at most
+    string t.  The functions strnstr() and strcasestr() read at most
     n characters from the string t.  The functions strcasestr() and
     strncasestr() use case insensitive comparisons.
     All these functions return a pointer to the first character of
@@ -481,12 +480,11 @@ strdup()
     using free().
 
 strtok()
-        char *strtok(char *s, char *delim)
-    The first call passes the string.  A later call with a null pointer
-    resumes after the token just returned.  Leading delimiters are skipped
-    and the token is terminated in place.  The March 2020 note described a
-    four-argument copier.  That body remains available as tokscan().
-    See LIBRARY-REPAIRS.md, repair 3.
+        char *strtok(char *s, char *tok, size_t toklen, char *brk)
+    Copies characters from s to tok until it encounters one of the
+    characters in brk or until toklen-1 characters have been copied
+    (whichever comes first).  It then adds a NUL character to the
+    end of the string.  This is a non-conforming POSIX function.
 
 TIME.H
     Now includes a prototype for strftime() - see below.
@@ -1906,6 +1904,7 @@ to the LIB9511.LIB ```pow()``` routine to improve precision.  Rebuilt the
 binary distribution to include it.
 
 ## Include CP/M-Plus submit file for installing the compiler
+<!-- November 2, 2026 -->
 
 I've added the CP/M-Plus submit file that I use to install (or
 re-install) the compiler binaries from the
@@ -1918,6 +1917,30 @@ in your start-up PROFILE.SUB file).
 
 You can download it directly from
 [HTC-INS.SUB](https://raw.githubusercontent.com/agn453/HI-TECH-Z80-C/master/dist/HTC-INS.SUB).
+
+
+## V3.09-22 with fixes for running under MP/M etc
+<!-- December 6, 2026 -->
+
+Thanks to @joliverosh there's some bug fixes for executables running under
+MP/M (issue #58).  The ```bdos()``` now correctly checks for MP/M and
+processes the appropriate extended-error status for CP/M-Plus.  He also
+provided a fix to ```setfcb()``` and ```stat()``` to use the exact file size
+of the last record.  The ```getenv()``` library routine was dropping the
+last character in the ENVIRON file for lines not terminated by a new-line CR-LF
+too.
+
+Phillip Stevens has also reported some issues and provided pointers to fixes to
+library routines that were made using various AI tools.  You'll find
+these updates in Phillip's fork at https://github.com/feilipu/HI-TECH-Z80-C
+with a list of [library fixes here.](https://github.com/feilipu/HI-TECH-Z80-C/blob/master/LIBRARY-REPAIRS.md)
+
+At present, I have decided to only fix/enhance modules in this repository
+when they are reported via an open issue by a hobbyist user of HI-TECH Z80 C
+and not by AI tools.
+
+I have also re-jigged the library build procedure to fix a couple more
+issues that could cause an ```undefined symbol:``` error during linking.
 
 
 
@@ -1947,14 +1970,4 @@ provider to be able to post messages.
 
 --
 
-Tony Nicholson, Monday 02-Nov-2026
-
-## Release v3.09-21a
-<!-- November 30, 2026 -->
-
-Phillip Stevens, 30 November 2026.
-
-This update repairs the C library shipped with V3.09-21.  The compiler
-driver is unchanged.  The corrected modules are in dist/LIBC.LIB,
-dist/LIBF.LIB, z280dist/LIB280C.LIB, and z280dist/LIB280F.LIB.  Each
-repair is described in [LIBRARY-REPAIRS.md](LIBRARY-REPAIRS.md).
+Tony Nicholson, Sunday 06-Dec-2026
