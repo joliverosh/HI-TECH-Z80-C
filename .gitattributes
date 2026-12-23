@@ -27,3 +27,5 @@ MAKEFILE text eol=crlf
 *.pdf binary
 OPTIONS text eol=crlf
 C280OPTS text eol=crlf
+*.BIN binary
+*.ASM text eol=crlf linguist-language=Assembly
