@@ -1,0 +1,27 @@
+; SUBMIT MAKELIB Z   -> LIBAPUZ.LIB (50h/51h)
+; SUBMIT MAKELIB A   -> LIBAPUA.LIB (18h/19h)
+; ZAS and LIBR are the HI-TECH ones, on A:. ZOS has another ZAS on H:.
+; AM9511.OBJ goes last: LINQ reads a library once and the rest need it.
+pip apu.inc=apu$1.inc
+a:zas -n -oam9511.obj am9511.as
+a:zas -n -oftol.obj ftol.as
+a:zas -n -oltof.obj ltof.as
+a:zas -n -omodf.obj modf.as
+a:zas -n -osqrt.obj sqrt.as
+a:zas -n -osin.obj sin.as
+a:zas -n -ocos.obj cos.as
+a:zas -n -otan.obj tan.as
+a:zas -n -oasin.obj asin.as
+a:zas -n -oacos.obj acos.as
+a:zas -n -oatan.obj atan.as
+a:zas -n -olog.obj log.as
+a:zas -n -oexp.obj exp.as
+a:zas -n -oamath.obj amath.as
+a:zas -n -ofloor.obj floor.as
+a:zas -n -oapuchk.obj apuchk.as
+era libapu$1.lib
+a:libr r libapu$1.lib ftol.obj ltof.obj modf.obj sqrt.obj
+a:libr r libapu$1.lib sin.obj cos.obj tan.obj asin.obj
+a:libr r libapu$1.lib acos.obj atan.obj log.obj exp.obj
+a:libr r libapu$1.lib amath.obj floor.obj apuchk.obj am9511.obj
+era apu.inc
