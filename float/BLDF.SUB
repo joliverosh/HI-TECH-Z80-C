@@ -1,0 +1,46 @@
+; SUBMIT BLDF - build LIBF.LIB. Put the compiler and these sources on A:
+era libf.lib
+a:c -o -c libfver.c
+a:c -o -c printf.c
+a:c -o -c fprintf.c
+a:c -o -c sprintf.c
+a:c -o -c scanf.c
+a:c -o -c fscanf.c
+a:c -o -c sscanf.c
+a:c -o -c doprnt.c
+a:c -o -c doscan.c
+a:c -o -c atof.c
+a:c -o -c fnum.c
+a:c -o -c fbcd.as
+a:c -o -c tan.c
+a:c -o -c acos.c
+a:c -o -c asin.c
+a:c -o -c atan2.c
+a:c -o -c atan.c
+a:c -o -c cos.c
+a:c -o -c sin.c
+a:c -o -c sinh.c
+a:c -o -c cosh.c
+a:c -o -c tanh.c
+a:c -o -c exp.c
+a:c -o -c log.c
+a:c -o -c evalpoly.c
+a:c -o -c sqrt.c
+a:c -o -c frexp.as
+a:c -o -c fabs.c
+a:c -o -c ceil.c
+a:c -o -c floor.c
+a:c -o -c finc.as
+a:c -o -c asfloat.as
+a:c -o -c frndint.as
+a:c -o -c ftol.as
+a:c -o -c difftime.c
+a:c -o -c ltof.as
+a:c -o -c float.as
+a:libr r libf.lib libfver.obj printf.obj fprintf.obj sprintf.obj scanf.obj fscanf.obj
+a:libr r libf.lib sscanf.obj doprnt.obj doscan.obj atof.obj fnum.obj fbcd.obj
+a:libr r libf.lib tan.obj acos.obj asin.obj atan2.obj atan.obj cos.obj
+a:libr r libf.lib sin.obj sinh.obj cosh.obj tanh.obj exp.obj log.obj
+a:libr r libf.lib evalpoly.obj sqrt.obj frexp.obj fabs.obj ceil.obj floor.obj
+a:libr r libf.lib finc.obj asfloat.obj frndint.obj ftol.obj difftime.obj ltof.obj
+a:libr r libf.lib float.obj

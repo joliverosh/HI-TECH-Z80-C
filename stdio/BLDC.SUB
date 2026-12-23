@@ -1,0 +1,210 @@
+; SUBMIT BLDC - build LIBC.LIB. Put the compiler and these sources on A:
+era libc.lib
+a:c -o -c abort.c
+a:c -o -c abs.as
+a:c -o -c allsh.as
+a:c -o -c alrsh.as
+a:c -o -c asallsh.as
+a:c -o -c asalrsh.as
+a:c -o -c asar.as
+a:c -o -c asdiv.as
+a:c -o -c asladd.as
+a:c -o -c asland.as
+a:c -o -c asll.as
+a:c -o -c asllrsh.as
+a:c -o -c aslmul.as
+a:c -o -c aslor.as
+a:c -o -c aslr.as
+a:c -o -c aslsub.as
+a:c -o -c aslxor.as
+a:c -o -c asmod.as
+a:c -o -c asmul.as
+a:c -o -c assert.c
+a:c -o -c atoi.as
+a:c -o -c atol.c
+a:c -o -c strtol.c
+a:c -o -c bdos.as
+a:c -o -c bios.as
+a:c -o -c bitfield.as
+a:c -o -c blkclr.as
+a:c -o -c blkcpy.c
+a:c -o -c bmove.as
+a:c -o -c brelop.as
+a:c -o -c buf.c
+a:c -o -c calloc.c
+a:c -o -c cgets.c
+a:c -o -c chmod.c
+a:c -o -c cleanup.c
+a:c -o -c close.c
+a:c -o -c convtime.c
+a:c -o -c cputs.c
+a:c -o -c creat.c
+a:c -o -c csv.as
+a:c -o -c ctime.c
+a:c -o -c ctype_.c
+a:c -o -c ctype.c
+a:c -o -c doprnt.c
+a:c -o -c doscan.c
+a:c -o -c dup.c
+a:c -o -c exec.as
+a:c -o -c execl.as
+a:c -o -c _exit.as
+a:c -o -c exit.c
+a:c -o -c fakeclea.c
+a:c -o -c fakecpcl.as
+a:c -o -c fcbname.c
+a:c -o -c fclose.c
+a:c -o -c fflush.c
+a:c -o -c fgetc.c
+a:c -o -c filbuf.c
+a:c -o -c flsbuf.c
+a:c -o -c fopen.c
+a:c -o -c fprintf.c
+a:c -o -c fputc.c
+a:c -o -c fread.c
+a:c -o -c frelop.as
+a:c -o -c freopen.c
+a:c -o -c fscanf.c
+a:c -o -c fseek.c
+a:c -o -c fwrite.c
+a:c -o -c getargs.c
+a:c -o -c getch.c
+a:c -o -c getenv.c
+a:c -o -c getfcb.c
+a:c -o -c gets.c
+a:c -o -c getsp.as
+a:c -o -c getuid.as
+a:c -o -c getw.c
+a:c -o -c div.c
+a:c -o -c cldiv.c
+a:c -o -c bsearch.c
+a:c -o -c idiv.as
+a:c -o -c imul.as
+a:c -o -c index.as
+a:c -o -c inout.as
+a:c -o -c iregset.as
+a:c -o -c isalpha.as
+a:c -o -c isatty.c
+a:c -o -c isdigit.as
+a:c -o -c islower.as
+a:c -o -c isspace.as
+a:c -o -c isupper.as
+a:c -o -c ladd.as
+a:c -o -c land.as
+a:c -o -c ldiv.as
+a:c -o -c linc.as
+a:c -o -c llrsh.as
+a:c -o -c lmul.as
+a:c -o -c locale.c
+a:c -o -c longjmp.as
+a:c -o -c lor.as
+a:c -o -c lrelop.as
+a:c -o -c lsub.as
+a:c -o -c lxor.as
+a:c -o -c malloc.c
+a:c -o -c max.as
+a:c -o -c memcmp.c
+a:c -o -c memchr.c
+a:c -o -c memcpy.c
+a:c -o -c memmove.as
+a:c -o -c memset.c
+a:c -o -c mktime.c
+a:c -o -c open.c
+a:c -o -c perror.c
+a:c -o -c pnum.c
+a:c -o -c printf.c
+a:c -o -c putchar.c
+a:c -o -c puts.c
+a:c -o -c putw.c
+a:c -o -c qsort.c
+a:c -o -c rand.c
+a:c -o -c rcsv.as
+a:c -o -c read.c
+a:c -o -c remove.c
+a:c -o -c rename.c
+a:c -o -c rewind.c
+a:c -o -c rindex.as
+a:c -o -c sbrk.as
+a:c -o -c scanf.c
+a:c -o -c seek.c
+a:c -o -c setbuf.c
+a:c -o -c shar.as
+a:c -o -c shll.as
+a:c -o -c shlr.as
+a:c -o -c signal.c
+a:c -o -c sprintf.c
+a:c -o -c srand1.c
+a:c -o -c srand.as
+a:c -o -c sscanf.c
+a:c -o -c start1.as
+a:c -o -c start2.as
+a:c -o -c stat.c
+a:c -o -c stdclean.c
+a:c -o -c strcat.as
+a:c -o -c strchr.as
+a:c -o -c strcoll.c
+a:c -o -c strcmp.as
+a:c -o -c strcspn.c
+a:c -o -c strpbrk.c
+a:c -o -c strspn.c
+a:c -o -c strxfrm.c
+a:c -o -c strcpy.as
+a:c -o -c strdup.c
+a:c -o -c strftime.c
+a:c -o -c stricmp.as
+a:c -o -c stristr.c
+a:c -o -c strlen.as
+a:c -o -c strncat.as
+a:c -o -c strncmp.as
+a:c -o -c strncpy.as
+a:c -o -c strnicmp.as
+a:c -o -c strnistr.c
+a:c -o -c strnstr.c
+a:c -o -c strrchr.as
+a:c -o -c strstr.c
+a:c -o -c strtok.c
+a:c -o -c swap.as
+a:c -o -c sys_err.c
+a:c -o -c time.c
+a:c -o -c timezone.c
+a:c -o -c tolower.as
+a:c -o -c toupper.as
+a:c -o -c ungetc.c
+a:c -o -c unlink.c
+a:c -o -c wrelop.as
+a:c -o -c write.c
+a:c -o -c xtoi.as
+a:c -o -c zcrtcpm.as
+a:c -o -c zdrtcpm.as
+a:c -o -c znrtcpm.as
+a:c -o -c zrrtcpm.as
+a:c -o -c libcver.c
+a:libr r libc.lib libcver.obj start1.obj getargs.obj assert.obj printf.obj fprintf.obj
+a:libr r libc.lib sprintf.obj doprnt.obj getenv.obj gets.obj puts.obj fwrite.obj
+a:libr r libc.lib getw.obj putw.obj putchar.obj perror.obj fputc.obj flsbuf.obj
+a:libr r libc.lib fopen.obj freopen.obj fseek.obj fread.obj rewind.obj remove.obj
+a:libr r libc.lib setbuf.obj fscanf.obj ctime.obj cgets.obj cputs.obj sscanf.obj
+a:libr r libc.lib scanf.obj doscan.obj ungetc.obj fgetc.obj filbuf.obj stdclean.obj
+a:libr r libc.lib fclose.obj fflush.obj buf.obj exit.obj open.obj read.obj
+a:libr r libc.lib write.obj seek.obj stat.obj chmod.obj fcbname.obj rename.obj
+a:libr r libc.lib creat.obj time.obj convtime.obj mktime.obj timezone.obj isatty.obj
+a:libr r libc.lib cleanup.obj close.obj unlink.obj dup.obj execl.obj getfcb.obj
+a:libr r libc.lib srand1.obj abort.obj getch.obj signal.obj getuid.obj bdos.obj
+a:libr r libc.lib bios.obj _exit.obj fakeclea.obj fakecpcl.obj sys_err.obj memcpy.obj
+a:libr r libc.lib memmove.obj memcmp.obj memchr.obj memset.obj strftime.obj asmod.obj
+a:libr r libc.lib abs.obj asallsh.obj allsh.obj asalrsh.obj asar.obj asdiv.obj
+a:libr r libc.lib asladd.obj asland.obj asll.obj asllrsh.obj aslmul.obj aslor.obj
+a:libr r libc.lib aslsub.obj aslxor.obj atoi.obj strtol.obj atol.obj blkclr.obj
+a:libr r libc.lib blkcpy.obj calloc.obj asmul.obj bitfield.obj ctype_.obj getsp.obj
+a:libr r libc.lib index.obj strchr.obj qsort.obj strdup.obj malloc.obj max.obj
+a:libr r libc.lib div.obj cldiv.obj bsearch.obj idiv.obj pnum.obj ldiv.obj
+a:libr r libc.lib swap.obj aslr.obj bmove.obj imul.obj rand.obj alrsh.obj
+a:libr r libc.lib lmul.obj rindex.obj strrchr.obj sbrk.obj shar.obj shll.obj
+a:libr r libc.lib shlr.obj strcat.obj strcoll.obj strcmp.obj strcspn.obj strpbrk.obj
+a:libr r libc.lib strspn.obj strxfrm.obj strcpy.obj strlen.obj strncat.obj strncmp.obj
+a:libr r libc.lib strncpy.obj strstr.obj strnstr.obj stricmp.obj stristr.obj strnicmp.obj
+a:libr r libc.lib strnistr.obj strtok.obj inout.obj iregset.obj isalpha.obj isdigit.obj
+a:libr r libc.lib islower.obj isspace.obj isupper.obj ladd.obj land.obj linc.obj
+a:libr r libc.lib llrsh.obj longjmp.obj lor.obj brelop.obj locale.obj wrelop.obj
+a:libr r libc.lib lrelop.obj frelop.obj lsub.obj lxor.obj csv.obj rcsv.obj
+a:libr r libc.lib tolower.obj toupper.obj xtoi.obj
