@@ -11,12 +11,11 @@
 
 static unsigned char monthDays[]={31,28,31,30,31,30,31,31,30,31,30,31};
  
-time_t mktime(struct tm *ptm){
+/* mktime() is in three parts so that OPTIM has room for it */
 
-   int i;
+static void mk_norm(register struct tm *ptm)
+{
    int md;
-   time_t seconds;
-   long days;
 
    while(ptm->tm_sec < 0) {
       ptm->tm_sec += 60;
@@ -73,28 +72,12 @@ time_t mktime(struct tm *ptm){
          ptm->tm_year++;
       }
    }
+}
 
-   /* seconds from 1970 till 1 jan 00:00:00 of the given year */
-   seconds= (ptm->tm_year-70)*(SECS_PER_DAY * 365);
-   for (i = 70; i < ptm->tm_year; i++) {
-      if (LEAP_YEAR(i)) {
-         seconds += SECS_PER_DAY;   /* add extra days for leap years */
-      }
-   }
-
-   /* add days for this year */
-   for (i = 0; i < ptm->tm_mon; i++) {
-      if ( (i == 1) && LEAP_YEAR(ptm->tm_year)) {
-         seconds += SECS_PER_DAY * 29;
-      } else {
-         seconds += SECS_PER_DAY * (int)monthDays[i];
-      }
-   }
-   seconds += (ptm->tm_mday-1) * SECS_PER_DAY;
-   seconds += ptm->tm_hour * SECS_PER_HOUR;
-   seconds += ptm->tm_min * SECS_PER_MIN;
-   seconds += ptm->tm_sec;
-   seconds += time_zone * SECS_PER_MIN;
+static void mk_days(register struct tm *ptm)
+{
+   int i;
+   long days;
 
    ptm->tm_yday = ptm->tm_mday - 1;
    for (i = 0; i < ptm->tm_mon; i++) {
@@ -119,5 +102,38 @@ time_t mktime(struct tm *ptm){
    ptm->tm_wday = (int)((days + 4) % 7);
    if(ptm->tm_wday < 0)
       ptm->tm_wday += 7;
+}
+
+time_t mktime(struct tm *ptm){
+
+   int i;
+   time_t seconds;
+
+   mk_norm(ptm);
+
+
+   /* seconds from 1970 till 1 jan 00:00:00 of the given year */
+   seconds= (ptm->tm_year-70)*(SECS_PER_DAY * 365);
+   for (i = 70; i < ptm->tm_year; i++) {
+      if (LEAP_YEAR(i)) {
+         seconds += SECS_PER_DAY;   /* add extra days for leap years */
+      }
+   }
+
+   /* add days for this year */
+   for (i = 0; i < ptm->tm_mon; i++) {
+      if ( (i == 1) && LEAP_YEAR(ptm->tm_year)) {
+         seconds += SECS_PER_DAY * 29;
+      } else {
+         seconds += SECS_PER_DAY * (int)monthDays[i];
+      }
+   }
+   seconds += (ptm->tm_mday-1) * SECS_PER_DAY;
+   seconds += ptm->tm_hour * SECS_PER_HOUR;
+   seconds += ptm->tm_min * SECS_PER_MIN;
+   seconds += ptm->tm_sec;
+   seconds += time_zone * SECS_PER_MIN;
+
+   mk_days(ptm);
    return (time_t)seconds;
 }
